@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+<div class="container">
+    <h1 class="text-center my-4">View Products</h1>
+
+    <!-- FIXED ROUTE -->
+    <a class="btn btn-primary" href="/products/create">Create Product</a>
+    
+    <!-- Go to Static Page -->
+     <a class="btn btn-success" href="/static/index.html">Go to Static Page</a>
+
+    <table class="table mt-3">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Brand</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Image</th>
+            <th>Created At</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="product : ${products}">
+            <td th:text="${product.id}"></td>
+            <td th:text="${product.name}"></td>
+            <td th:text="${product.brand}"></td>
+            <td th:text="${product.category}"></td>
+
+            <!-- FIXED PRICE -->
+            <td th:text="${product.price + ' $'}"></td>
+
+            <!-- FIXED IMAGE -->
+            <td>
+               <img th:src="@{'/ProductImages/' + ${product.imageFileName}}" width="100">
+            </td>
+
+            <!-- FIXED CREATED DATE -->
+            <td th:text="${#dates.format(product.createdAt, 'yyyy-MM-dd')}"></td>
+
+            <!-- FIXED ACTION BUTTONS -->
+            <td style="white-space: nowrap;">
+                <a class="btn btn-primary btn-sm"
+                   th:href="@{/products/edit(id=${product.id})}">
+                    Edit
+                </a>
+
+              <a class="btn btn-danger btn-sm"
+                  th:href="@{/products/delete/{id}(id=${product.id})}"
+                  onclick="return confirm('Are you sure?')">
+                  Delete
+              </a>
+
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
